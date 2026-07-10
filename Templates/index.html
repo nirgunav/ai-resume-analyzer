@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Smart AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='css/style.css')}}">
+
+</head>
+
+<body>
+    <div class="container">
+        <h1>SMART AI RESUME ANALYZER PRO</h1>
+        <div class="upload-card">
+            <h2>Upload Resume</h2>
+            <form method="POST" enctype="multipart/form-data" id="resumeForm">
+                <input type="file" name="resume">
+                <br><br>
+                <button type="submit" id="analyzeBtn">
+                    Analyze Resume
+                </button>
+                <div class="loading" id="loading">
+                    🤖 AI is analyzing your resume...
+                </div>
+            </form>
+        </div>
+        <div class="dashboard">
+
+            <div class="card">
+                <h2>📊 ATS Score</h2>
+
+                {% if analysis %}
+
+                <div class="ats-score">
+                    {{ analysis.get("ats_score",0)}}/100
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress" style="width: {{ analysis.get('ats_score',0) }}%;">
+                    </div>
+                </div>
+
+                {% else %}
+
+                <p>Waiting for analysis...</p>
+
+                {% endif %}
+
+            </div>
+
+            <div class="card">
+                <h2>📝 Resume Summary</h2>
+
+                {% if analysis %}
+                <p>{{ analysis["summary"] }}</p>
+                {% else %}
+                <p>Waiting for analysis...</p>
+                {% endif %}
+
+            </div>
+
+            <div class="card">
+                <h2>💪 Strengths</h2>
+
+                {% if analysis %}
+                <ul>
+                    {% for item in analysis["strengths"] %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>Waiting for analysis...</p>
+                {% endif %}
+
+            </div>
+
+            <div class="card">
+                <h2>⚠ Weaknesses</h2>
+
+                {% if analysis %}
+                <ul>
+                    {% for item in analysis["weaknesses"] %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>Waiting for analysis...</p>
+                {% endif %}
+
+            </div>
+
+            <div class="card">
+                <h2>❌ Missing Skills</h2>
+
+                {% if analysis %}
+                <ul>
+                    {% for item in analysis["missing_skills"] %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>Waiting for analysis...</p>
+                {% endif %}
+
+            </div>
+            <div class="card">
+                <h2>💡 Improvement Suggestions</h2>
+
+                {% if analysis %}
+                <ul>
+                    {% for item in analysis["improvements"] %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>Waiting for analysis...</p>
+                {% endif %}
+
+            </div>
+
+            <div class="card">
+                <h2>💼 Recommended Projects</h2>
+
+                {% if analysis %}
+                <ul>
+                    {% for item in analysis["recommended_projects"] %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>Waiting for analysis...</p>
+                {% endif %}
+
+            </div>
+
+            <div class="card">
+                <h2>🎯 Interview Questions</h2>
+
+                {% if analysis %}
+                <ul>
+                    {% for item in analysis["interview_questions"] %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>Waiting for analysis...</p>
+                {% endif %}
+
+            </div>
+
+            <div class="card">
+                <h2>📚 Learning Roadmap</h2>
+
+                {% if analysis %}
+                <ul>
+                    {% for item in analysis["learning_roadmap"] %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>Waiting for analysis...</p>
+                {% endif %}
+
+            </div>
+            <div class="card">
+                <h2>💼 Recommended Job Roles</h2>
+
+                {% if analysis %}
+                <ul>
+                    {% for item in analysis["recommended_job_roles"] %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>Waiting for analysis...</p>
+                {% endif %}
+            </div>
+            <div class="card">
+                <h2>🔍 Keyword Match</h2>
+
+                {% if analysis %}
+                <ul>
+                    {% for item in analysis["keyword_match"] %}
+                    <li>{{ item }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>Waiting for analysis...</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    <script src="{{url_for('static',filename='js/script.js')}}"></script>
+</body>
+
+</html>
